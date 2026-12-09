@@ -39,13 +39,14 @@ a{color:inherit;text-decoration:none}
 
 .stage .ttl{position:absolute;left:0;right:0;top:0;text-align:center;will-change:transform,opacity;pointer-events:none;z-index:2}
 .ttl .word{display:inline-block;font-family:var(--disp);font-weight:900;line-height:.82;letter-spacing:-.045em;
-  font-size:var(--tfs,18vw);color:var(--deep);white-space:nowrap;
-  background:linear-gradient(180deg,#0d5a51 0%,#06302c 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  font-size:var(--tfs,18vw);color:#fff;white-space:nowrap;text-shadow:0 .02em .12em rgba(6,48,44,.18)}
 .ttl .word span{display:inline-block}
 .tag{position:absolute;left:0;right:0;text-align:center;z-index:2;pointer-events:none;will-change:transform,opacity;padding:0 20px}
-.tag .eb{font-family:var(--disp);font-weight:400;font-size:clamp(11px,1vw,14px);letter-spacing:.34em;text-transform:uppercase;color:#14544d}
-.tag .sl{font-family:var(--disp);font-weight:600;font-size:clamp(1.05rem,2.2vw,2rem);letter-spacing:-.01em;color:var(--deep);margin-top:.5em}
-.tag .sl em{font-style:normal;color:#0f8a7e}
+.tag .eb{font-family:var(--disp);font-weight:500;font-size:clamp(11px,1vw,14px);letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(6,40,60,.45)}
+.tag .eb span{white-space:nowrap}
+.tag .sl{font-family:var(--disp);font-weight:600;font-size:clamp(1.15rem,2.3vw,2.1rem);letter-spacing:-.01em;color:#fff;margin-top:.5em;text-shadow:0 2px 16px rgba(6,40,60,.45)}
+.tag .sl em{font-style:normal;color:#ffe08a}
+@media (max-width:640px){.tag .eb{letter-spacing:.18em}}
 #lMid{z-index:3} #lNear{z-index:5} #lNear2{z-index:5}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,24,0) 0%,rgba(7,26,24,.55) 55%,var(--bg) 100%);opacity:0;z-index:6;pointer-events:none}
 
@@ -62,9 +63,10 @@ a{color:inherit;text-decoration:none}
 .btn-gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#1b1300}
 .btn-ghost{border:1px solid rgba(234,255,253,.35);color:var(--ink)}
 
-.hint{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;
-  padding:9px 16px;border-radius:999px;background:rgba(7,26,24,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  font-family:var(--disp);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);transition:opacity .4s}
+.hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;background:rgba(7,26,24,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:var(--disp);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);transition:opacity .4s}
+@media (pointer:coarse){.hint i{display:none}}
 .hint i{display:block;width:14px;height:22px;border:1.5px solid var(--ink);border-radius:8px;position:relative}
 .hint i:after{content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;margin-left:-1px;background:var(--ink);border-radius:2px;animation:wheel 1.6s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
@@ -117,7 +119,7 @@ a{color:inherit;text-decoration:none}
 <div class="scroller" id="scroller">
   <div class="stage" id="stage" aria-label="Всети — веб-агентство">
     <div class="ly" id="lBack"><picture><source type="image/webp" srcset="assets/back-1600.webp 1600w, assets/back-2560.webp 2560w" sizes="110vw"><img src="assets/back-1600.webp" alt=""></picture></div>
-    <div class="tag" id="tag"><div class="eb">Веб-агентство · Санкт-Петербург</div><div class="sl">Ваш бизнес <em>всети</em>. Видят все.</div></div>
+    <div class="tag" id="tag"><div class="eb"><span>Веб&#8209;агентство</span> · <span>Санкт&#8209;Петербург</span></div><div class="sl">Ваш бизнес <em>всети</em>. Видят все.</div></div>
     <div class="ttl" id="ttl"><h2 class="word" aria-label="Всети"><span style="--i:0">В</span><span style="--i:1">С</span><span style="--i:2">Е</span><span style="--i:3">Т</span><span style="--i:4">И</span></h2></div>
     <div class="ly" id="lMid"><picture><source type="image/webp" srcset="assets/mid-1600.webp 1600w, assets/mid-2560.webp 2560w" sizes="110vw"><img src="assets/mid-1600.webp" alt=""></picture></div>
     <div class="ly" id="lNear"><img src="assets/near-1000.webp" srcset="assets/near-1000.webp 1000w, assets/near-1600.webp 1600w" sizes="(max-aspect-ratio: 3/4) 86vw, 50vw" alt=""></div>
@@ -145,7 +147,7 @@ a{color:inherit;text-decoration:none}
 (()=>{
   // где проходит линия крыш на картинке среднего слоя (доля высоты сверху)
   // и какая часть высоты букв уходит за крыши
-  const ROOF = 0.53, OVER = 0.30;
+  const ROOF = 0.55, OVER = 0.30;
   const $ = s=>document.querySelector(s);
   const stage=$('#stage'), scroller=$('#scroller'), back=$('#lBack'), mid=$('#lMid'), near=$('#lNear'),
         near2=$('#lNear2'), ttl=$('#ttl'), word=$('#ttl .word'), tag=$('#tag'), dim=$('#dim'), hdr=$('#hdr'), hint=$('#hint');
@@ -183,11 +185,11 @@ a{color:inherit;text-decoration:none}
     mx+=(tx-mx)*.06; my+=(ty-my)*.06;
     const e=ease(clamp(p/0.85,0,1));
     back.style.transform=`translate3d(${mx*-8}px,${-e*vh*0.05+my*-5}px,0) scale(${1+e*0.05})`;
-    mid.style.transform =`translate3d(${mx*-20}px,${-e*vh*0.16+my*-8}px,0) scale(${1+e*0.16})`;
+    mid.style.transform =`translate3d(${mx*-20}px,${-e*vh*0.04+my*-6}px,0) scale(${1+e*0.24})`;
     mid.style.transformOrigin='50% 100%';
-    near.style.transform=`translate3d(${mx*-42+e*vw*0.12}px,${e*vh*0.10+my*-18}px,0) scale(${1+e*0.75})`;
+    near.style.transform=`translate3d(${mx*-42+e*vw*0.14}px,${e*vh*0.12+my*-18}px,0) scale(${1+e*0.45})`;
     near2.style.transform=`translate3d(${mx*-32-e*vw*0.10}px,${-e*vh*0.16+my*-14}px,0) scale(${1+e*0.6})`;
-    const nb = FINE ? e*7 : 0, bf = nb>0.2 ? `blur(${nb.toFixed(1)}px)` : 'none';
+    const nb = FINE ? e*4 : 0, bf = nb>0.2 ? `blur(${nb.toFixed(1)}px)` : 'none';
     near.style.filter = bf; near2.style.filter = bf;
     ttl.style.transform =`translate3d(${mx*-12}px,${-e*vh*0.34}px,0) scale(${1-e*0.10})`;
     ttl.style.opacity = (1-clamp(p/0.55,0,1)).toFixed(3);
